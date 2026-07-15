@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+      <link rel="stylesheet" href="static/style.css"> <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>student performance analysis
+    </title>
+</head>
+
+<body>
+    <h1>Student Performance Analysis</h1>
+
+    <form action="/predict" method="POST">
+
+    <p>Hours Studied:</p>
+    <input type="number" name="hours_studied"
+           placeholder="Enter hours studied" required>
+
+    <br><br>
+
+    <p>Previous Score:</p>
+    <input type="number" name="previous_score"
+           placeholder="Enter previous score" required>
+
+    <br><br>
+
+    <p>Extracurricular Activities:</p>
+
+    <input type="radio" id="yes" name="extracurricular"
+           value="1" required>
+    <label for="yes">Yes</label>
+
+    <input type="radio" id="no" name="extracurricular"
+           value="0">
+    <label for="no">No</label>
+
+    <br><br>
+
+    <p>Sleep Hours:</p>
+    <input type="number" name="sleep_hours"
+           placeholder="Enter sleep hours" required>
+
+    <br><br>
+
+    <p>Question Papers Practiced:</p>
+    <input type="number" name="question_papers"
+           placeholder="Enter number of papers practiced" required>
+
+    <br><br>
+
+    <button type="submit">Predict Performance</button>
+
+</form>
+
+{% if prediction %}
+
+<h2>
+       Predicted Performance Index: {{ prediction }}
+</h2>
+
+{% endif %}
+</body>
+
+</html>
